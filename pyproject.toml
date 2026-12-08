@@ -1,0 +1,22 @@
+[project]
+name = "ml-case-study"
+version = "0.1.0"
+description = "Case Study No. 27: Loan Approval Rules using Decision Trees for a Cooperative Bank"
+authors = [
+    { name = "Kartik", email = "2025.kartikw@isu.ac.in" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "pypdf>=7.3.0",
+    "python-pptx>=1.0.2",
+    "reportlab>=5.1.3",
+    "scikit-learn>=1.9.1",
+    "streamlit>=1.68.0",
+]
+
+[tool.uv]
+package = false

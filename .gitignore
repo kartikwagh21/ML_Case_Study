@@ -1,0 +1,49 @@
+# Python bytecode & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+develop-eggs/
+eggs/
+sdist/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments & package caches
+.venv/
+venv/
+ENV/
+.uv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables & Streamlit secrets (keep .streamlit/config.toml tracked)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Jupyter Notebook checkpoints & runtime files
+.ipynb_checkpoints/
+.virtual_documents/
+
+# macOS Finder metadata & editor swap files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temporary files
+*.log
+tmp/
+*.tmp
+*.bak

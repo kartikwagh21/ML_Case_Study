@@ -1,0 +1,15 @@
+applicant_id,annual_income,credit_history,debt_to_income_ratio,employment_stability,existing_savings,loan_decision
+A01,720000,Good,22.0,4.1,210000,Approved
+A02,640000,Good,28.0,4.0,125000,Approved
+A03,520000,Good,36.0,4.5,110000,Approved
+A04,850000,Good,19.0,8.0,320000,Approved
+A05,540000,Good,47.0,2.2,85000,Approved
+A06,380000,Good,24.0,3.0,95000,Approved
+A07,560000,Good,58.0,3.8,140000,Rejected
+A08,620000,Fair,26.0,4.2,195000,Approved
+A09,480000,Fair,41.0,2.5,135000,Approved
+A10,490000,Fair,46.0,5.2,155000,Rejected
+A11,430000,Fair,34.0,3.1,105000,Rejected
+A12,610000,Poor,27.0,5.0,205000,Rejected
+A13,390000,Poor,43.0,1.0,25000,Rejected
+A14,310000,Poor,45.0,1.2,65000,Rejected

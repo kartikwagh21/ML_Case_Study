@@ -1,0 +1,3 @@
+split_name,total,parent_approved,parent_rejected,parent_entropy,parent_gini,left_label,left_n,left_approved,left_rejected,left_entropy,left_gini,right_label,right_n,right_approved,right_rejected,right_entropy,right_gini,weighted_entropy,weighted_gini,information_gain,gini_gain
+"Candidate Split 1: Credit History = Good vs. {Fair, Poor}",14,8,6,0.9852,0.4898,Credit History = Good,7,6,1,0.5917,0.2449,"Credit History in {Fair, Poor}",7,2,5,0.8631,0.4082,0.7274,0.3265,0.2578,0.1633
+"Candidate Split 2: Annual Income <= ₹5,00,000 vs. > ₹5,00,000",14,8,6,0.9852,0.4898,"Annual Income <= ₹5,00,000",6,2,4,0.9183,0.4444,"Annual Income > ₹5,00,000",8,6,2,0.8113,0.375,0.8571,0.4048,0.1281,0.085

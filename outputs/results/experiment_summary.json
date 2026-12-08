@@ -1,0 +1,479 @@
+{
+  "random_state": 42,
+  "small_dataset": {
+    "n_rows": 14,
+    "approved": 8,
+    "rejected": 6,
+    "worked_examples": [
+      {
+        "split_name": "Candidate Split 1: Credit History = Good vs. {Fair, Poor}",
+        "total": 14,
+        "parent_approved": 8,
+        "parent_rejected": 6,
+        "parent_entropy": 0.9852,
+        "parent_gini": 0.4898,
+        "left_label": "Credit History = Good",
+        "left_n": 7,
+        "left_approved": 6,
+        "left_rejected": 1,
+        "left_entropy": 0.5917,
+        "left_gini": 0.2449,
+        "right_label": "Credit History in {Fair, Poor}",
+        "right_n": 7,
+        "right_approved": 2,
+        "right_rejected": 5,
+        "right_entropy": 0.8631,
+        "right_gini": 0.4082,
+        "weighted_entropy": 0.7274,
+        "weighted_gini": 0.3265,
+        "information_gain": 0.2578,
+        "gini_gain": 0.1633
+      },
+      {
+        "split_name": "Candidate Split 2: Annual Income <= ₹5,00,000 vs. > ₹5,00,000",
+        "total": 14,
+        "parent_approved": 8,
+        "parent_rejected": 6,
+        "parent_entropy": 0.9852,
+        "parent_gini": 0.4898,
+        "left_label": "Annual Income <= ₹5,00,000",
+        "left_n": 6,
+        "left_approved": 2,
+        "left_rejected": 4,
+        "left_entropy": 0.9183,
+        "left_gini": 0.4444,
+        "right_label": "Annual Income > ₹5,00,000",
+        "right_n": 8,
+        "right_approved": 6,
+        "right_rejected": 2,
+        "right_entropy": 0.8113,
+        "right_gini": 0.375,
+        "weighted_entropy": 0.8571,
+        "weighted_gini": 0.4048,
+        "information_gain": 0.1281,
+        "gini_gain": 0.085
+      }
+    ]
+  },
+  "large_dataset": {
+    "n_rows": 600,
+    "approved": 370,
+    "rejected": 230,
+    "train_size": 360,
+    "val_size": 120,
+    "test_size": 120,
+    "imputation_summary": {
+      "annual_income": 500000.0,
+      "debt_to_income_ratio": 35.25,
+      "employment_stability": 4.6,
+      "existing_savings": 185000.0,
+      "credit_history": "Good"
+    },
+    "missing_values": [
+      {
+        "attribute": "annual_income",
+        "missing_count": 22,
+        "missing_pct": 3.67,
+        "non_missing_count": 578
+      },
+      {
+        "attribute": "credit_history",
+        "missing_count": 16,
+        "missing_pct": 2.67,
+        "non_missing_count": 584
+      },
+      {
+        "attribute": "debt_to_income_ratio",
+        "missing_count": 26,
+        "missing_pct": 4.33,
+        "non_missing_count": 574
+      },
+      {
+        "attribute": "employment_stability",
+        "missing_count": 24,
+        "missing_pct": 4.0,
+        "non_missing_count": 576
+      },
+      {
+        "attribute": "existing_savings",
+        "missing_count": 28,
+        "missing_pct": 4.67,
+        "non_missing_count": 572
+      }
+    ]
+  },
+  "selected_pruned_validation": {
+    "model": "Selected Pruned Tree",
+    "split": "Validation",
+    "accuracy": 0.85,
+    "precision": 0.859,
+    "recall": 0.9054,
+    "specificity": 0.7609,
+    "f1_score": 0.8816,
+    "tn": 35,
+    "fp": 11,
+    "fn": 7,
+    "tp": 67,
+    "n_samples": 120
+  },
+  "selected_pruned_feature_importances": {
+    "annual_income": 0.4816,
+    "debt_to_income_ratio": 0.2075,
+    "employment_stability": 0.1241,
+    "existing_savings": 0.0214,
+    "credit_history": 0.1654
+  },
+  "model_comparison": [
+    {
+      "model": "Shallow Tree (max_depth=2)",
+      "split": "Test",
+      "accuracy": 0.7333,
+      "precision": 0.8889,
+      "recall": 0.6486,
+      "specificity": 0.8696,
+      "f1_score": 0.75,
+      "tn": 40,
+      "fp": 6,
+      "fn": 26,
+      "tp": 48,
+      "n_samples": 120,
+      "train_accuracy": 0.7889,
+      "val_accuracy": 0.7417,
+      "depth": 2.0,
+      "n_leaves": 4
+    },
+    {
+      "model": "Pre-Pruned Tree (max_depth=4, min_leaf=5)",
+      "split": "Test",
+      "accuracy": 0.85,
+      "precision": 0.8889,
+      "recall": 0.8649,
+      "specificity": 0.8261,
+      "f1_score": 0.8767,
+      "tn": 38,
+      "fp": 8,
+      "fn": 10,
+      "tp": 64,
+      "n_samples": 120,
+      "train_accuracy": 0.8694,
+      "val_accuracy": 0.8333,
+      "depth": 4.0,
+      "n_leaves": 12
+    },
+    {
+      "model": "Selected Pruned Tree (min_leaf=8, ccp=0.005)",
+      "split": "Test",
+      "accuracy": 0.8583,
+      "precision": 0.9672,
+      "recall": 0.7973,
+      "specificity": 0.9565,
+      "f1_score": 0.8741,
+      "tn": 44,
+      "fp": 2,
+      "fn": 15,
+      "tp": 59,
+      "n_samples": 120,
+      "train_accuracy": 0.8889,
+      "val_accuracy": 0.85,
+      "depth": 6.0,
+      "n_leaves": 12
+    },
+    {
+      "model": "Pruned Entropy Tree (comparison)",
+      "split": "Test",
+      "accuracy": 0.8417,
+      "precision": 0.9104,
+      "recall": 0.8243,
+      "specificity": 0.8696,
+      "f1_score": 0.8652,
+      "tn": 40,
+      "fp": 6,
+      "fn": 13,
+      "tp": 61,
+      "n_samples": 120,
+      "train_accuracy": 0.8889,
+      "val_accuracy": 0.8083,
+      "depth": 6.0,
+      "n_leaves": 19
+    },
+    {
+      "model": "Unrestricted Tree (Overfit)",
+      "split": "Test",
+      "accuracy": 0.8,
+      "precision": 0.8676,
+      "recall": 0.7973,
+      "specificity": 0.8043,
+      "f1_score": 0.831,
+      "tn": 37,
+      "fp": 9,
+      "fn": 15,
+      "tp": 59,
+      "n_samples": 120,
+      "train_accuracy": 1.0,
+      "val_accuracy": 0.7583,
+      "depth": 10.0,
+      "n_leaves": 50
+    },
+    {
+      "model": "Illustrative Expert Rules",
+      "split": "Test",
+      "accuracy": 0.7583,
+      "precision": 1.0,
+      "recall": 0.6081,
+      "specificity": 1.0,
+      "f1_score": 0.7563,
+      "tn": 46,
+      "fp": 0,
+      "fn": 29,
+      "tp": 45,
+      "n_samples": 120,
+      "train_accuracy": null,
+      "val_accuracy": null,
+      "depth": null,
+      "n_leaves": 4
+    }
+  ],
+  "extracted_rules": [
+    {
+      "rule_id": "R1",
+      "conditions": [
+        "Annual Income <= ₹4,97,500",
+        "Debt-to-Income Ratio <= 45.9%",
+        "Credit History in {Poor, Fair}",
+        "Annual Income <= ₹3,95,000",
+        "Credit History = Poor"
+      ],
+      "if_clause": "Annual Income <= ₹4,97,500 AND Debt-to-Income Ratio <= 45.9% AND Credit History in {Poor, Fair} AND Annual Income <= ₹3,95,000 AND Credit History = Poor",
+      "prediction": "Rejected",
+      "n_samples": 31,
+      "approved_count": 2,
+      "rejected_count": 29,
+      "confidence": 0.9355,
+      "gini": 0.1207
+    },
+    {
+      "rule_id": "R2",
+      "conditions": [
+        "Annual Income <= ₹4,97,500",
+        "Debt-to-Income Ratio <= 45.9%",
+        "Credit History in {Poor, Fair}",
+        "Annual Income <= ₹3,95,000",
+        "Credit History in {Fair, Good}"
+      ],
+      "if_clause": "Annual Income <= ₹4,97,500 AND Debt-to-Income Ratio <= 45.9% AND Credit History in {Poor, Fair} AND Annual Income <= ₹3,95,000 AND Credit History in {Fair, Good}",
+      "prediction": "Rejected",
+      "n_samples": 25,
+      "approved_count": 8,
+      "rejected_count": 17,
+      "confidence": 0.68,
+      "gini": 0.4352
+    },
+    {
+      "rule_id": "R3",
+      "conditions": [
+        "Annual Income <= ₹4,97,500",
+        "Debt-to-Income Ratio <= 45.9%",
+        "Credit History in {Poor, Fair}",
+        "Annual Income > ₹3,95,000",
+        "Debt-to-Income Ratio <= 35.3%",
+        "Existing Savings <= ₹1,40,000"
+      ],
+      "if_clause": "Annual Income <= ₹4,97,500 AND Debt-to-Income Ratio <= 45.9% AND Credit History in {Poor, Fair} AND Annual Income > ₹3,95,000 AND Debt-to-Income Ratio <= 35.3% AND Existing Savings <= ₹1,40,000",
+      "prediction": "Approved",
+      "n_samples": 8,
+      "approved_count": 4,
+      "rejected_count": 4,
+      "confidence": 0.5,
+      "gini": 0.5
+    },
+    {
+      "rule_id": "R4",
+      "conditions": [
+        "Annual Income <= ₹4,97,500",
+        "Debt-to-Income Ratio <= 45.9%",
+        "Credit History in {Poor, Fair}",
+        "Annual Income > ₹3,95,000",
+        "Debt-to-Income Ratio <= 35.3%",
+        "Existing Savings > ₹1,40,000"
+      ],
+      "if_clause": "Annual Income <= ₹4,97,500 AND Debt-to-Income Ratio <= 45.9% AND Credit History in {Poor, Fair} AND Annual Income > ₹3,95,000 AND Debt-to-Income Ratio <= 35.3% AND Existing Savings > ₹1,40,000",
+      "prediction": "Approved",
+      "n_samples": 12,
+      "approved_count": 12,
+      "rejected_count": 0,
+      "confidence": 1.0,
+      "gini": 0.0
+    },
+    {
+      "rule_id": "R5",
+      "conditions": [
+        "Annual Income <= ₹4,97,500",
+        "Debt-to-Income Ratio <= 45.9%",
+        "Credit History in {Poor, Fair}",
+        "Annual Income > ₹3,95,000",
+        "Debt-to-Income Ratio > 35.3%"
+      ],
+      "if_clause": "Annual Income <= ₹4,97,500 AND Debt-to-Income Ratio <= 45.9% AND Credit History in {Poor, Fair} AND Annual Income > ₹3,95,000 AND Debt-to-Income Ratio > 35.3%",
+      "prediction": "Rejected",
+      "n_samples": 10,
+      "approved_count": 1,
+      "rejected_count": 9,
+      "confidence": 0.9,
+      "gini": 0.18
+    },
+    {
+      "rule_id": "R6",
+      "conditions": [
+        "Annual Income <= ₹4,97,500",
+        "Debt-to-Income Ratio <= 45.9%",
+        "Credit History = Good"
+      ],
+      "if_clause": "Annual Income <= ₹4,97,500 AND Debt-to-Income Ratio <= 45.9% AND Credit History = Good",
+      "prediction": "Approved",
+      "n_samples": 40,
+      "approved_count": 31,
+      "rejected_count": 9,
+      "confidence": 0.775,
+      "gini": 0.3488
+    },
+    {
+      "rule_id": "R7",
+      "conditions": [
+        "Annual Income <= ₹4,97,500",
+        "Debt-to-Income Ratio > 45.9%"
+      ],
+      "if_clause": "Annual Income <= ₹4,97,500 AND Debt-to-Income Ratio > 45.9%",
+      "prediction": "Rejected",
+      "n_samples": 45,
+      "approved_count": 1,
+      "rejected_count": 44,
+      "confidence": 0.9778,
+      "gini": 0.0435
+    },
+    {
+      "rule_id": "R8",
+      "conditions": [
+        "Annual Income > ₹4,97,500",
+        "Employment Stability <= 2.5 yrs"
+      ],
+      "if_clause": "Annual Income > ₹4,97,500 AND Employment Stability <= 2.5 yrs",
+      "prediction": "Rejected",
+      "n_samples": 11,
+      "approved_count": 1,
+      "rejected_count": 10,
+      "confidence": 0.9091,
+      "gini": 0.1653
+    },
+    {
+      "rule_id": "R9",
+      "conditions": [
+        "Annual Income > ₹4,97,500",
+        "Employment Stability > 2.5 yrs",
+        "Credit History = Poor",
+        "Debt-to-Income Ratio <= 32.6%"
+      ],
+      "if_clause": "Annual Income > ₹4,97,500 AND Employment Stability > 2.5 yrs AND Credit History = Poor AND Debt-to-Income Ratio <= 32.6%",
+      "prediction": "Approved",
+      "n_samples": 8,
+      "approved_count": 7,
+      "rejected_count": 1,
+      "confidence": 0.875,
+      "gini": 0.2188
+    },
+    {
+      "rule_id": "R10",
+      "conditions": [
+        "Annual Income > ₹4,97,500",
+        "Employment Stability > 2.5 yrs",
+        "Credit History = Poor",
+        "Debt-to-Income Ratio > 32.6%"
+      ],
+      "if_clause": "Annual Income > ₹4,97,500 AND Employment Stability > 2.5 yrs AND Credit History = Poor AND Debt-to-Income Ratio > 32.6%",
+      "prediction": "Rejected",
+      "n_samples": 14,
+      "approved_count": 6,
+      "rejected_count": 8,
+      "confidence": 0.5714,
+      "gini": 0.4898
+    },
+    {
+      "rule_id": "R11",
+      "conditions": [
+        "Annual Income > ₹4,97,500",
+        "Employment Stability > 2.5 yrs",
+        "Credit History in {Fair, Good}",
+        "Debt-to-Income Ratio <= 36.6%"
+      ],
+      "if_clause": "Annual Income > ₹4,97,500 AND Employment Stability > 2.5 yrs AND Credit History in {Fair, Good} AND Debt-to-Income Ratio <= 36.6%",
+      "prediction": "Approved",
+      "n_samples": 118,
+      "approved_count": 118,
+      "rejected_count": 0,
+      "confidence": 1.0,
+      "gini": 0.0
+    },
+    {
+      "rule_id": "R12",
+      "conditions": [
+        "Annual Income > ₹4,97,500",
+        "Employment Stability > 2.5 yrs",
+        "Credit History in {Fair, Good}",
+        "Debt-to-Income Ratio > 36.6%"
+      ],
+      "if_clause": "Annual Income > ₹4,97,500 AND Employment Stability > 2.5 yrs AND Credit History in {Fair, Good} AND Debt-to-Income Ratio > 36.6%",
+      "prediction": "Approved",
+      "n_samples": 38,
+      "approved_count": 31,
+      "rejected_count": 7,
+      "confidence": 0.8158,
+      "gini": 0.3006
+    }
+  ],
+  "walkthrough_applicant_trained_trace": {
+    "applicant": {
+      "annual_income": 600000.0,
+      "credit_history": "Good",
+      "debt_to_income_ratio": 35.0,
+      "employment_stability": 4.0,
+      "existing_savings": 150000.0
+    },
+    "steps": [
+      {
+        "step": 1,
+        "node_id": 0,
+        "feature": "Annual Income",
+        "applicant_value": 600000.0,
+        "condition_taken": "Annual Income > ₹4,97,500",
+        "branch": "Right (False)"
+      },
+      {
+        "step": 2,
+        "node_id": 14,
+        "feature": "Employment Stability",
+        "applicant_value": 4.0,
+        "condition_taken": "Employment Stability > 2.5 yrs",
+        "branch": "Right (False)"
+      },
+      {
+        "step": 3,
+        "node_id": 16,
+        "feature": "Credit History",
+        "applicant_value": "Good",
+        "condition_taken": "Credit History in {Fair, Good}",
+        "branch": "Right (False)"
+      },
+      {
+        "step": 4,
+        "node_id": 20,
+        "feature": "Debt-to-Income Ratio",
+        "applicant_value": 35.0,
+        "condition_taken": "Debt-to-Income Ratio <= 36.6%",
+        "branch": "Left (True)"
+      }
+    ],
+    "leaf_id": 21,
+    "prediction": "Approved",
+    "prob_rejected": 0.0,
+    "prob_approved": 1.0
+  }
+}
